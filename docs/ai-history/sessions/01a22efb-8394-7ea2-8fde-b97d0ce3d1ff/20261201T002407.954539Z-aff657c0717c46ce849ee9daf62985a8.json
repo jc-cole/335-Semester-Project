@@ -1,0 +1,14 @@
+{
+  "captured_at_utc": "20261201T002407.954539Z",
+  "event": {
+    "session_id": "01a22efb-8394-7ea2-8fde-b97d0ce3d1ff",
+    "turn_id": "01a22efc-7b36-7b11-ac49-067a25846aae",
+    "transcript_path": "/home/jared/.codex/sessions/2026/11/30/rollout-2026-11-30T19-22-44-01a22efb-8394-7ea2-8fde-b97d0ce3d1ff.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "Stop",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "stop_hook_active": false,
+    "last_assistant_message": "Created [LOGTEST.md](/home/jared/335-Semester-Project/LOGTEST.md) with the requested text and added an entry to [AI_USAGE.md](/home/jared/335-Semester-Project/AI_USAGE.md).\n\nThe prompt was captured in the session archive. The final response and Stop event can only be verified after this turn ends."
+  }
+}

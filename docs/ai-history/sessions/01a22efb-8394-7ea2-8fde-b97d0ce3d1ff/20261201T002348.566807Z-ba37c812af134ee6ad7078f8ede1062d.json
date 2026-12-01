@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261201T002348.566807Z",
+  "event": {
+    "session_id": "01a22efb-8394-7ea2-8fde-b97d0ce3d1ff",
+    "turn_id": "01a22efc-7b36-7b11-ac49-067a25846aae",
+    "transcript_path": "/home/jared/.codex/sessions/2026/11/30/rollout-2026-11-30T19-22-44-01a22efb-8394-7ea2-8fde-b97d0ce3d1ff.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "Create a LOGTEST.md file containing the text \"This is a file written by codex. Was it correctly logged?\""
+  }
+}
