@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261201T004143.975322Z",
+  "event": {
+    "session_id": "01a22f09-2d30-76e2-afb7-692b151012d4",
+    "turn_id": "01a22f0c-e502-7a60-b1d0-be189bc93d0f",
+    "transcript_path": "/home/jared/.codex/sessions/2026/11/30/rollout-2026-11-30T19-37-40-01a22f09-2d30-76e2-afb7-692b151012d4.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "Is this also doable in the oss version of vscode?"
+  }
+}

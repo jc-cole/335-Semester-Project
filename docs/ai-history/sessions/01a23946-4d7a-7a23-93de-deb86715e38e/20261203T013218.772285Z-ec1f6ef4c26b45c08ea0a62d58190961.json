@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261203T013218.772285Z",
+  "event": {
+    "session_id": "01a23946-4d7a-7a23-93de-deb86715e38e",
+    "turn_id": "01a23987-eba0-7861-82e5-361c3ae87a96",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/02/rollout-2026-12-02T19-20-38-01a23946-4d7a-7a23-93de-deb86715e38e.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "do I for sure need the capacitors?"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261203T003315.818800Z",
+  "event": {
+    "session_id": "01a23951-d86f-7790-9453-e0c91f3b3e42",
+    "turn_id": "01a23951-d89e-7001-929e-31d7bb9a2fbb",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/02/rollout-2026-12-02T19-33-14-01a23951-d86f-7790-9453-e0c91f3b3e42.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "."
+  }
+}
