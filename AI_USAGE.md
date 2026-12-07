@@ -19,6 +19,43 @@ Use one entry per substantive change. Link the session archive and relevant comm
 - **Student changes and learning:** To be filled in by the student after review.
 - **Verification:** Checked the captured prompt event and the file contents.
 
+## 2026-12-06 — Matrix wiring test sketch
+
+- **Tool:** OpenAI Codex. Session ID: `01a23946-4d7a-7a23-93de-deb86715e38e`.
+- **Session archive / prompt history:** [Session archive](docs/ai-history/sessions/01a23946-4d7a-7a23-93de-deb86715e38e/). The user described the completed wiring and asked what to do next. The prompt was captured; this turn's final response and transcript snapshot cannot be confirmed until the turn ends.
+- **Files and commit:** `wiring_walkthrough/matrix_test/matrix_test.ino` and `AI_USAGE.md`; no commit created.
+- **AI contribution:** Created a separate Protomatter test sketch using the user's signal map and four small colored squares. Consulted the library's published example and Arduino pinout; no external code was copied verbatim.
+- **Student changes and learning:** To be filled in by the student.
+- **Verification:** Compared the pin map and Protomatter constructor to the published documentation. The local CLI has no Nano board core or display libraries installed, so the sketch has not been compiled, uploaded, or tested on hardware.
+
+## 2026-12-06 — Protomatter Mbed Nano compatibility
+
+- **Tool:** OpenAI Codex. Session ID: `01a23946-4d7a-7a23-93de-deb86715e38e`.
+- **Session archive / prompt history:** [Session archive](docs/ai-history/sessions/01a23946-4d7a-7a23-93de-deb86715e38e/). The user supplied the compile error and requested an independently assessed, recorded fix. The prompt was captured; final response and transcript for this turn cannot be checked until the turn ends. The earlier fix on another machine is not available in this session.
+- **Files and commit:** `wiring_walkthrough/matrix_test/matrix_test.ino`, `wiring_walkthrough/matrix_test/README.md`, `wiring_walkthrough/matrix_test/src/protomatter/`, and `AI_USAGE.md`; no commit created.
+- **AI contribution:** Reproduced the error, copied the installed Protomatter 1.7.1 source into the sketch, and implemented an Mbed Nano-specific pin mapping, GPIO register handling, C/C++ bridge, and interrupt registration. Documented dependencies and the unverified hardware limitations.
+- **External source:** [Adafruit Protomatter](https://github.com/adafruit/Adafruit_Protomatter), version 1.7.1. The source headers identify a BSD license and require their notices to be retained; no separate license file was present in the installed library or upstream repository. Original source notices are retained in copied files.
+- **Student changes and learning:** To be filled in by the student.
+- **Verification:** Reproduced the original compile failure with Arduino Mbed OS Nano Boards 4.6.0. The project-local sketch compiles with Adafruit GFX 2.0.0 and BusIO 1.17.4; inspected the linked ELF for the TIMER4 handler. No upload or hardware test was performed.
+
+## 2026-12-06 — Panel patterns and Game of Life
+
+- **Tool:** OpenAI Codex. Session ID: `01a23946-4d7a-7a23-93de-deb86715e38e`.
+- **Session archive / prompt history:** [Session archive](docs/ai-history/sessions/01a23946-4d7a-7a23-93de-deb86715e38e/). The user reported the four-square test worked and requested Game of Life and additional display tests. The prompt was captured; this turn's final response and transcript snapshot cannot be verified until the turn ends.
+- **Files and commit:** `wiring_walkthrough/matrix_test/matrix_test.ino`, `wiring_walkthrough/matrix_test/life.h`, `wiring_walkthrough/matrix_test/README.md`, and `AI_USAGE.md`; no commit created.
+- **AI contribution:** Added startup color and alignment patterns, a wrapping 64×64 Life simulation with periodic reseeding, and usage notes. Preserved the established pin mapping.
+- **Student changes and learning:** To be filled in by the student.
+- **Verification:** Compiled for Arduino Mbed OS Nano Boards 4.6.0. Ran host-side checks of a still-life block, two phases of a blinker, and edge wrapping. The user reported the previous four-square test worked; the new sketch has not been uploaded or tested on hardware by the assistant.
+
+## 2026-12-06 — Life display flicker investigation
+
+- **Tool:** OpenAI Codex. Session ID: `01a23946-4d7a-7a23-93de-deb86715e38e`.
+- **Session archive / prompt history:** [Session archive](docs/ai-history/sessions/01a23946-4d7a-7a23-93de-deb86715e38e/). The user reported that the patterns worked but continuing Life cells flickered at generation changes and asked about software versus capacitors. The prompt was captured; this turn's final response and transcript cannot be checked until the turn ends.
+- **Files and commit:** `wiring_walkthrough/matrix_test/matrix_test.ino`, `wiring_walkthrough/matrix_test/README.md`, and `AI_USAGE.md`; no commit created.
+- **AI contribution:** Examined Protomatter's frame conversion and enabled its double-buffering option as a targeted test for update tearing. Documented the hardware-test status.
+- **Student changes and learning:** To be filled in by the student.
+- **Verification:** Compiled successfully for Arduino Mbed OS Nano Boards 4.6.0. The user reported the previous patterns worked; the double-buffer change has not been tested on the display by the assistant.
+
 ## Entry template
 
 - **Date and tool:**

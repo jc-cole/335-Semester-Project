@@ -1,0 +1,44 @@
+# Matrix test and Nano 33 BLE Sense Rev2 compatibility
+
+Open `matrix_test.ino` in the Arduino IDE and select **Arduino Nano 33 BLE
+Sense Rev2** using the **Arduino Mbed OS Nano Boards** package. The test uses
+the signal assignments listed in the sketch. The user reported that the panel
+tests and Life animation worked, with flicker at generation changes.
+
+The sketch uses Protomatter's double buffering to avoid updating a frame while
+the panel is displaying it. The user reported flicker at Life generation
+changes before double buffering was enabled; its effect still needs testing.
+
+On startup, the display shows four patterns for 2.5 seconds each: vertical
+color bars, a checkerboard, alternating horizontal rows, and alignment lines.
+It then runs Conway's Game of Life on a 64 by 64 grid. Edges wrap around and a
+new random-looking starting grid is generated every 300 generations. Press the
+Arduino's reset button to see the panel tests again. `PATTERN_MS`,
+`GENERATION_MS`, and `GENERATIONS_PER_RUN` in the sketch adjust the timing.
+
+The sketch contains a project-local copy of the `src` directory from
+[Adafruit Protomatter 1.7.1](https://github.com/adafruit/Adafruit_Protomatter).
+Its original source headers identify a BSD license and require preserving the
+source notices; those notices remain in the copied files. The distributed
+library did not contain a separate license file. The local copy is only used by
+this sketch and does not modify the separately installed library.
+
+The local `arch/nrf52.h` adds an Mbed Nano-specific pin/register mapping,
+32-bit GPIO accesses, and timer interrupt registration. `mbed_pin_bridge.cpp`
+bridges calls from the library's C code to the Arduino Mbed C++ pin API. The
+driver uses hardware TIMER4, which may conflict with other software using it.
+The user reported that the earlier four-square sketch worked with these changes
+on their board and display; broader compatibility has not been established.
+
+Dependencies used for the verified build: Arduino CLI, Arduino Mbed OS Nano
+Boards 4.6.0, Adafruit GFX Library 2.0.0, and Adafruit BusIO 1.17.4. The
+locally copied Protomatter code is compiled with the sketch, so installing a
+second patched library is unnecessary. To compile from the repository root:
+
+```sh
+arduino-cli compile --fqbn arduino:mbed_nano:nano33ble wiring_walkthrough/matrix_test
+```
+
+Use the original sketch in this directory rather than copying only the `.ino`
+file elsewhere; the accompanying `src` directory is needed. If the sketch is
+later moved, move that directory along with it.

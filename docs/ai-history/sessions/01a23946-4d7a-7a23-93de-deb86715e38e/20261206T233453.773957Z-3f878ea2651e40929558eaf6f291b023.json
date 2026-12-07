@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261206T233453.773957Z",
+  "event": {
+    "session_id": "01a23946-4d7a-7a23-93de-deb86715e38e",
+    "turn_id": "01a24db5-dc29-7e20-915a-68ca81c5b6a7",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/02/rollout-2026-12-02T19-20-38-01a23946-4d7a-7a23-93de-deb86715e38e.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "Can you just find me documentation somewhere for this particular display from the amazon listing or elsewhere?"
+  }
+}

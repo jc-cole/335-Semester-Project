@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261207T003254.300472Z",
+  "event": {
+    "session_id": "01a23946-4d7a-7a23-93de-deb86715e38e",
+    "turn_id": "01a24dea-f7ee-7ec2-a866-f246d60c1bc8",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/02/rollout-2026-12-02T19-20-38-01a23946-4d7a-7a23-93de-deb86715e38e.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "can you link me to some kind of user guide/diagram of the gpio pin numbers for this exact arduino I'm using"
+  }
+}

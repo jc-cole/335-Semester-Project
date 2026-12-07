@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261206T234204.575978Z",
+  "event": {
+    "session_id": "01a23946-4d7a-7a23-93de-deb86715e38e",
+    "turn_id": "01a24dbc-6ee2-74e2-ae6b-8dd30ea75b26",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/02/rollout-2026-12-02T19-20-38-01a23946-4d7a-7a23-93de-deb86715e38e.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "Okay just to be very thorough here, the ribon cable has a female side with a little notch that fits in to j-in. The other side is a bunch of loose female ends. When plugged in, using the \"JIN\" text in the photo as the \"top\" of the pins, the first brown wire is at the top. Does this give you a better idea of what wire color matches to what? Is it like the first 8 wires after brown correspond to the \"left\" pins, 1 through 8, and the next 8 wires correspond to the \"right\" pins 8-16? I can't see the actual wiring inside the plastic housing of the panel end connector but I'd be surprised if this didn't follow some kind of electronics convention I just don't know about"
+  }
+}

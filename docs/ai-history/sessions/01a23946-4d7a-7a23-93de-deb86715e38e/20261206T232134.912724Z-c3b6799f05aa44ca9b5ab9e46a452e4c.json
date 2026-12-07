@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261206T232134.912724Z",
+  "event": {
+    "session_id": "01a23946-4d7a-7a23-93de-deb86715e38e",
+    "turn_id": "01a24da9-ab9c-78e0-80f0-0dbdf493fc23",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/02/rollout-2026-12-02T19-20-38-01a23946-4d7a-7a23-93de-deb86715e38e.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "hm okay so do the 14 input pins to the display have distinct purposes? How do I actually communicate with my display through software"
+  }
+}
