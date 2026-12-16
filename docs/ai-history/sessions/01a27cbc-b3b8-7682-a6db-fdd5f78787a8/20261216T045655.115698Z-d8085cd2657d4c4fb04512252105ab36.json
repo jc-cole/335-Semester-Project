@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261216T045655.115698Z",
+  "event": {
+    "session_id": "01a27cbc-b3b8-7682-a6db-fdd5f78787a8",
+    "turn_id": "01a27d35-e8fa-7b01-b9a7-be548f83ce5c",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/15/rollout-2026-12-15T21-44-31-01a27cbc-b3b8-7682-a6db-fdd5f78787a8.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "Go ahead and implement 1."
+  }
+}

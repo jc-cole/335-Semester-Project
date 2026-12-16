@@ -15,6 +15,78 @@ LifeGrid gridA = {};
 LifeGrid gridB = {};
 LifeGrid *currentGrid = &gridA;
 LifeGrid *nextGrid = &gridB;
+bool visitorSeed = false;
+int generation = 0;
+unsigned long lastGeneration = 0;
+
+// Wire format: LIFE + 512 row-major packed bytes + little-endian CRC-32.
+constexpr size_t PAYLOAD_BYTES = 64 * 64 / 8;
+uint8_t incoming[PAYLOAD_BYTES + 4];
+size_t incomingLength = 0;
+char command[4];
+size_t commandLength = 0;
+bool receivingGrid = false;
+unsigned long lastByteAt = 0;
+
+uint32_t crc32(const uint8_t *data, size_t length) {
+  uint32_t crc = 0xffffffffUL;
+  for (size_t i = 0; i < length; ++i) {
+    crc ^= data[i];
+    for (int bit = 0; bit < 8; ++bit)
+      crc = (crc >> 1) ^ ((crc & 1) ? 0xedb88320UL : 0);
+  }
+  return crc ^ 0xffffffffUL;
+}
+
+void receiveSerial() {
+  if (receivingGrid && millis() - lastByteAt > 2000) {
+    receivingGrid = false;
+    incomingLength = 0;
+    commandLength = 0;
+    Serial.println("ERROR timeout");
+  }
+  while (Serial.available()) {
+    const uint8_t value = Serial.read();
+    lastByteAt = millis();
+    if (!receivingGrid) {
+      command[commandLength++] = (char)value;
+      if (commandLength == sizeof(command)) {
+        if (memcmp(command, "PING", 4) == 0) {
+          Serial.println("READY");
+          commandLength = 0;
+        } else if (memcmp(command, "LIFE", 4) == 0) {
+          receivingGrid = true;
+          incomingLength = 0;
+          commandLength = 0;
+        } else {
+          memmove(command, command + 1, 3);
+          commandLength = 3;
+        }
+      }
+      continue;
+    }
+    incoming[incomingLength++] = value;
+    if (incomingLength == sizeof(incoming)) {
+      const uint32_t expected = (uint32_t)incoming[512] |
+        ((uint32_t)incoming[513] << 8) | ((uint32_t)incoming[514] << 16) |
+        ((uint32_t)incoming[515] << 24);
+      receivingGrid = false;
+      incomingLength = 0;
+      if (crc32(incoming, PAYLOAD_BYTES) != expected) {
+        Serial.println("ERROR checksum");
+        continue;
+      }
+      for (int y = 0; y < LIFE_SIZE; ++y)
+        for (int x = 0; x < LIFE_SIZE; ++x)
+          (*currentGrid)[y][x] = (incoming[y * 8 + x / 8] >> (7 - x % 8)) & 1;
+      visitorSeed = true;
+      generation = 0;
+      drawLife();
+      lastGeneration = millis();
+      Serial.println("OK");
+    }
+  }
+}
 
 void showAndWait() {
   matrix.show();
@@ -80,18 +152,21 @@ void setup() {
   Serial.println("Showing panel tests, then Game of Life.");
   showPanelTests();
   seedLife();
+  drawLife();
+  lastGeneration = millis();
 }
 
 void loop() {
-  static int generation = 0;
-  drawLife();
-  delay(GENERATION_MS);
+  receiveSerial();
+  if (receivingGrid || millis() - lastGeneration < GENERATION_MS) return;
+  lastGeneration = millis();
   nextGeneration(*currentGrid, *nextGrid);
   LifeGrid *previous = currentGrid;
   currentGrid = nextGrid;
   nextGrid = previous;
-  if (++generation >= GENERATIONS_PER_RUN) {
+  if (++generation >= GENERATIONS_PER_RUN && !visitorSeed) {
     seedLife();
     generation = 0;
   }
+  drawLife();
 }

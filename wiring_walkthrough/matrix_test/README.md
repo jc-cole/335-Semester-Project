@@ -16,6 +16,27 @@ new random-looking starting grid is generated every 300 generations. Press the
 Arduino's reset button to see the panel tests again. `PATTERN_MS`,
 `GENERATION_MS`, and `GENERATIONS_PER_RUN` in the sketch adjust the timing.
 
+To test the laptop-to-Arduino link, upload this updated sketch, connect the
+Arduino by USB, close the Arduino IDE serial monitor, and identify the port
+with `arduino-cli board list`. From the repository root run:
+
+```sh
+python3 scripts/send-life-test.py /dev/ttyACM0
+```
+
+Replace the port with the one reported for the board. The script requires
+Python and pyserial (`python-pyserial` on Arch Linux). It waits for the startup
+panel tests, sends a glider, and reports whether the Arduino accepted it. The
+glider should move diagonally on the panel. A received pattern is not subject
+to the 300-generation random reseed; reset the board to return to random mode.
+
+The serial protocol uses 115200 baud. `PING` receives `READY`; `LIFE` starts a
+512-byte row-major grid followed by its little-endian CRC-32 (standard
+IEEE/zlib CRC-32). Each row is eight bytes; within each byte the leftmost cell
+is the most significant bit. A valid grid is displayed before the board sends
+`OK`; bad checksums or incomplete transfers yield `ERROR`. This is only the
+USB portion of the eventual 3DS pipeline.
+
 The sketch contains a project-local copy of the `src` directory from
 [Adafruit Protomatter 1.7.1](https://github.com/adafruit/Adafruit_Protomatter).
 Its original source headers identify a BSD license and require preserving the

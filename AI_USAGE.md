@@ -2,6 +2,14 @@
 
 Use one entry per substantive change. Link the session archive and relevant commit when available; distinguish AI contributions from the student's subsequent changes. Record external code, its source and license, and modifications here too. Git history provides additional evidence but does not replace these notes.
 
+## 2026-12-15 — Laptop to Arduino Life test
+
+- **Tool and prompt history:** OpenAI Codex; [session archive](docs/ai-history/sessions/01a27cbc-b3b8-7682-a6db-fdd5f78787a8/). The user requested the first stage of the proposed 3DS-to-Arduino pipeline: a laptop sending a known Life pattern over USB. The prompt was captured; this turn's final response and transcript snapshot cannot be verified until the turn ends.
+- **Files and commit:** `wiring_walkthrough/matrix_test/matrix_test.ino`, `wiring_walkthrough/matrix_test/README.md`, `scripts/send-life-test.py`, and `AI_USAGE.md`; no commit created.
+- **AI contribution:** Added a checksummed packed-grid serial receiver, readiness and acknowledgement messages, and a Python sender for a glider. Updated simulation timing and prevented automatic reseeding of received patterns.
+- **Student changes and learning:** To be filled in by the student.
+- **Verification:** Compiled for Arduino Mbed OS Nano Boards 4.6.0 using the locally installed Adafruit libraries. Checked the glider and CRC reference and exercised the sender handshake, packet and acknowledgement against a pseudo-terminal. No Arduino USB device was present, so the sketch has not been uploaded or tested on the physical panel.
+
 ## 2026-11-30 — Codex history setup
 
 - **Tool:** OpenAI Codex. Session identifier: not captured automatically; this conversation predates installation of the logger.
