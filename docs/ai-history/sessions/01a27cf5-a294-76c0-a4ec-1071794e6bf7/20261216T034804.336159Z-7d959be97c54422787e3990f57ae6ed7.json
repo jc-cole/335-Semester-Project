@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261216T034804.336159Z",
+  "event": {
+    "session_id": "01a27cf5-a294-76c0-a4ec-1071794e6bf7",
+    "turn_id": "01a27cf6-dd5d-7c60-85f3-7c28db2574c7",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/15/rollout-2026-12-15T22-46-42-01a27cf5-a294-76c0-a4ec-1071794e6bf7.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "so I just transplanted my ssd from another laptop to this one so that may explain the weirdness, but this device isn't appearaing on my tailnet and is not ssh-able for some reason, i get connection refused. can u help me diagnose and fix this?"
+  }
+}

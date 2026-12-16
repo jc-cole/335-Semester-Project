@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261216T033219.833067Z",
+  "event": {
+    "session_id": "01a27cbc-b3b8-7682-a6db-fdd5f78787a8",
+    "turn_id": "01a27ce8-754f-7413-9eb3-c2c8fbb71d54",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/15/rollout-2026-12-15T21-44-31-01a27cbc-b3b8-7682-a6db-fdd5f78787a8.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "we got internet yay! Can you remind me how to actually get that dev tool that allows you to do 3ds homebrew development without taking the SD card out every time"
+  }
+}
