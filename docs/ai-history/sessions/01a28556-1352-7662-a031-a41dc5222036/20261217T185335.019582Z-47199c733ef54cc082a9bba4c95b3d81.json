@@ -1,0 +1,14 @@
+{
+  "captured_at_utc": "20261217T185335.019582Z",
+  "event": {
+    "session_id": "01a28556-1352-7662-a031-a41dc5222036",
+    "turn_id": "01a28559-9280-7ff2-85d4-413065932e9d",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/17/rollout-2026-12-17T13-49-00-01a28556-1352-7662-a031-a41dc5222036.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "Stop",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "stop_hook_active": false,
+    "last_assistant_message": "Added a top-level [README]( /home/jared/335-Semester-Project/README.md) covering the exhibit, how its components communicate, ftpd transfer and bridge instructions, controls, and the ThinkPad demo hotspot. Updated [AI_USAGE.md](/home/jared/335-Semester-Project/AI_USAGE.md) with attribution.\n\nI checked the instructions against the scripts and component documentation and ran `git diff --check`. Hardware and networking were not tested this turn. The current session’s final transcript capture cannot be verified until the turn ends."
+  }
+}

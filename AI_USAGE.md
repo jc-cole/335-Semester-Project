@@ -2,6 +2,14 @@
 
 Use one entry per substantive change. Link the session archive and relevant commit when available; distinguish AI contributions from the student's subsequent changes. Record external code, its source and license, and modifications here too. Git history provides additional evidence but does not replace these notes.
 
+## 2026-12-17 — Repository README
+
+- **Tool and prompt history:** OpenAI Codex; the user requested a simple repository overview and instructions for ftpd, the bridge, and the ThinkPad demo network. The current session archive and final transcript cannot be verified until the turn ends; preserve an export if the hooks do not capture them.
+- **Files and commit:** `README.md` and `AI_USAGE.md`; no commit created.
+- **AI contribution:** Reviewed the component documentation and scripts and wrote a top-level overview, setup and transfer instructions, controls, and a brief description of the existing hotspot configuration.
+- **Student changes and learning:** To be filled in by the student.
+- **Verification:** Compared the documented commands, defaults, dependencies, and controls against the repository scripts and component READMEs. Documentation only; hardware and network operation were not tested in this turn.
+
 ## 2026-12-17 — Idle message layout and pacing
 
 - **Tool and prompt history:** OpenAI Codex; [session archive](docs/ai-history/sessions/01a27cbc-b3b8-7682-a6db-fdd5f78787a8/). The user requested faster idle scenes, white messages aligned to opposite left corners, and punctuation. This turn's final response and transcript snapshot cannot be checked until the turn ends.

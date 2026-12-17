@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261217T185250.306596Z",
+  "event": {
+    "session_id": "01a28556-1352-7662-a031-a41dc5222036",
+    "turn_id": "01a28559-9280-7ff2-85d4-413065932e9d",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/17/rollout-2026-12-17T13-49-00-01a28556-1352-7662-a031-a41dc5222036.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "Cook up a simple readme explaining what this repository is, how it works at a high level, and insturctions for the ftpd script + bridge server program. You can include how the wireless networking is currently set up on a thinkpad for a demo breifly."
+  }
+}
