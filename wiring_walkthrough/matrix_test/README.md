@@ -1,4 +1,4 @@
-# Matrix test and Nano 33 BLE Sense Rev2 compatibility
+# Life exhibit and Nano 33 BLE Sense Rev2 compatibility
 
 Open `matrix_test.ino` in the Arduino IDE and select **Arduino Nano 33 BLE
 Sense Rev2** using the **Arduino Mbed OS Nano Boards** package. The test uses
@@ -9,12 +9,15 @@ The sketch uses Protomatter's double buffering to avoid updating a frame while
 the panel is displaying it. The user reported flicker at Life generation
 changes before double buffering was enabled; its effect still needs testing.
 
-On startup, the display shows four patterns for 2.5 seconds each: vertical
-color bars, a checkerboard, alternating horizontal rows, and alignment lines.
-It then runs Conway's Game of Life on a 64 by 64 grid. Edges wrap around and a
-new random-looking starting grid is generated every 300 generations. Press the
-Arduino's reset button to see the panel tests again. `PATTERN_MS`,
-`GENERATION_MS`, and `GENERATIONS_PER_RUN` in the sketch adjust the timing.
+On startup, the panel immediately runs Conway's Game of Life on a 64 by 64
+grid. Edges wrap around. After two minutes without controller activity, it
+cycles through an evolving LIFE title, short title cards, a glider gun,
+R-pentomino, and Acorn. A controller action wakes the exhibit and restores
+the latest editable canvas paused; if no canvas has been sent, it is empty.
+New live cells are green and surviving cells gradually become white; these
+colors do not change the Life rules. Visitor patterns do not automatically
+reseed. The laptop bridge can pause or resume and cycle through three speeds.
+The Arduino's idle timer does not require internet or a connected 3DS.
 
 To test the laptop-to-Arduino link, upload this updated sketch, connect the
 Arduino by USB, close the Arduino IDE serial monitor, and identify the port
@@ -25,8 +28,8 @@ python3 scripts/send-life-test.py /dev/ttyACM0
 ```
 
 Replace the port with the one reported for the board. The script requires
-Python and pyserial (`python-pyserial` on Arch Linux). It waits for the startup
-panel tests, sends a glider, and reports whether the Arduino accepted it. The
+Python and pyserial (`python-pyserial` on Arch Linux). It sends a glider and
+reports whether the Arduino accepted it. The
 glider should move diagonally on the panel. A received pattern is not subject
 to the 300-generation random reseed; reset the board to return to random mode.
 
@@ -34,8 +37,13 @@ The serial protocol uses 115200 baud. `PING` receives `READY`; `LIFE` starts a
 512-byte row-major grid followed by its little-endian CRC-32 (standard
 IEEE/zlib CRC-32). Each row is eight bytes; within each byte the leftmost cell
 is the most significant bit. A valid grid is displayed before the board sends
-`OK`; bad checksums or incomplete transfers yield `ERROR`. This is only the
-USB portion of the eventual 3DS pipeline.
+`OK`; bad checksums or incomplete transfers yield `ERROR`. `EDIT` uses the same
+grid packet as `LIFE` but pauses evolution. `DIFF` contains a count byte (1–64),
+that many x/y/state byte triples, and a little-endian CRC-32 of the count and
+triples. It applies a validated batch while paused. `TOUC` records controller
+activity and wakes the exhibit if it is idle. `PAUS` toggles
+pause and `FAST` cycles speed; both return `OK`. See the 3DS app README for
+the complete exhibit setup.
 
 The sketch contains a project-local copy of the `src` directory from
 [Adafruit Protomatter 1.7.1](https://github.com/adafruit/Adafruit_Protomatter).

@@ -1,0 +1,10 @@
+{
+  "captured_at_utc": "20261217T160208.472690Z",
+  "event": {
+    "session_id": "01a284a1-ba9c-7360-9bf2-e827a61f32b7",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/17/rollout-2026-12-17T10-32-01-01a284a1-ba9c-7360-9bf2-e827a61f32b7.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "SessionEnd",
+    "reason": "other"
+  }
+}

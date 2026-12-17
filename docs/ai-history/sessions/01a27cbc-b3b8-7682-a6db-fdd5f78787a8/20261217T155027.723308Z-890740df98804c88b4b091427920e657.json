@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261217T155027.723308Z",
+  "event": {
+    "session_id": "01a27cbc-b3b8-7682-a6db-fdd5f78787a8",
+    "turn_id": "01a284b2-9b1d-7943-b9cb-a20562621907",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/15/rollout-2026-12-15T21-44-31-01a27cbc-b3b8-7682-a6db-fdd5f78787a8.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "getting Transfer failed: ERROR timeout"
+  }
+}

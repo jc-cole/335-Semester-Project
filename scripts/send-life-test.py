@@ -41,7 +41,13 @@ def main():
             else:
                 raise RuntimeError("Arduino did not become ready; check the port and sketch")
             payload = glider()
-            device.write(b"LIFE" + payload + struct.pack("<I", zlib.crc32(payload)))
+            packet = b"LIFE" + payload + struct.pack("<I", zlib.crc32(payload))
+            # The board's USB serial receive buffer is small; give its sketch
+            # time to drain it between chunks, including during display updates.
+            for offset in range(0, len(packet), 16):
+                device.write(packet[offset:offset + 16])
+                device.flush()
+                time.sleep(0.03)
             deadline = time.monotonic() + 5
             while time.monotonic() < deadline:
                 response = device.readline().strip()

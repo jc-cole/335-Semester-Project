@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "20261217T160006.801955Z",
+  "event": {
+    "session_id": "01a27cbc-b3b8-7682-a6db-fdd5f78787a8",
+    "turn_id": "01a284bb-712f-7753-bbc6-db65774d5786",
+    "transcript_path": "/home/jared/.codex/sessions/2026/12/15/rollout-2026-12-15T21-44-31-01a27cbc-b3b8-7682-a6db-fdd5f78787a8.jsonl",
+    "cwd": "/home/jared/335-Semester-Project",
+    "hook_event_name": "UserPromptSubmit",
+    "model": "gpt-6.1-terra",
+    "permission_mode": "default",
+    "prompt": "got python3 scripts/life-network-test.py\nListening on 10.93.173.1:49530; press A on the 3DS. Ctrl+C to stop.\n10.93.173.36: transfer failed: [Errno 104] Connection reset by peer\n10.93.173.36: transfer failed: [Errno 104] Connection reset by peer"
+  }
+}
